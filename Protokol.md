@@ -18,7 +18,7 @@ Parameter-parameter lainnya ditentukan oleh isi dari parameter `type`.
 Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesuai contoh di bawah ini:
 
     {
-        type: "event/prajuritmove",
+        type: "event/move",
         time: 1407987901,
         id: "kris"
         location: "-6.87484,107.60588",
