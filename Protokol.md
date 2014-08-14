@@ -45,3 +45,22 @@ Tipe ini digunakan untuk update seorang prajurit yang terkena tembakan. Isinya s
         id: "pascal",
         shooterid: "kris"
     }
+
+# Contoh (Android)
+
+    InetAddress address = ...
+    int port = ...
+    DatagramSocket outSocket = ...
+    
+    StringWriter stringWriter = new StringWriter();
+    JsonWriter json = new JsonWriter(stringWriter);
+    json.beginObject();
+    json.name("type").value("event/shoot");
+    json.name("time").value(1407987958);
+    json.name("id").value("kris");
+    json.endObject();
+    byte[] buffer = stringWriter.toString().getBytes();
+    DatagramPacket packet = new DatagramPacket(buffer, buffer.length, address, port);
+    outSocket.send(packet);
+    
+    outSocket.close();
