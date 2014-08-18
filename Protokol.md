@@ -46,7 +46,7 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
 ```javascript
 {
     type: "event/update",
-    time: 1407987901,
+    // time: 1407987901, (time belum butuh, kecuali kalau paketnya lama sampainya)
     androidId: 3
     location: "-6.87484,107.60588",
     accuracy: 279,
