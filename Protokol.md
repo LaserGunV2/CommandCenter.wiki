@@ -6,7 +6,7 @@ Android mengirimkan paket-paket UDP ke Command Center, berisi string JSON yang d
 
 ```javascript
 {
-    type: "event/move",
+    type: "event/update",
     ....
 }
 ```
@@ -15,13 +15,13 @@ Parameter-parameter lainnya ditentukan oleh isi dari parameter `type`.
 
 # Daftar Tipe
 
-## `event/move`
+## `event/update`
 
 Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesuai contoh di bawah ini:
 
 ```javascript
 {
-    type: "event/move",
+    type: "event/update",
     time: 1407987901,
     id: "kris"
     location: "-6.87484,107.60588",
@@ -38,6 +38,7 @@ Tipe ini digunakan untuk update seorang prajurit melepaskan tembakan. Isinya sep
     type: "event/shoot",
     time: 1407987958,
     id: "kris"
+    location: "-6.87484,107.60588",
 }
 ```
 
@@ -50,7 +51,8 @@ Tipe ini digunakan untuk update seorang prajurit yang terkena tembakan. Isinya s
     type: "event/hit",
     time: 1407988085,
     id: "pascal",
-    shooterid: "kris"
+    shooterid: "kris",
+    location: "-6.87484,107.60588"
 }
 ```
 
