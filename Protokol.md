@@ -15,6 +15,30 @@ Parameter-parameter lainnya ditentukan oleh isi dari parameter `type`.
 
 # Daftar Tipe
 
+## `register`
+
+Event ini digunakan Android untuk mendaftarkan diri ke server sesuai dengan game id nya. Paket ini di broadcast.
+
+```javascript
+{
+    type: "register",
+    gameid: "245"
+}
+```
+
+Paket ini akan direply dengan paket `confirm`
+
+## `confirm`
+
+Event ini digunakan server untuk membalas request `register`. Paket dikirimkan ke IP address android yang mengirim request register tadi.
+
+```javascript
+{
+    type: "confirm",
+    androidId: 3
+}
+```
+
 ## `event/update`
 
 Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesuai contoh di bawah ini:
@@ -23,7 +47,7 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
 {
     type: "event/update",
     time: 1407987901,
-    id: "kris"
+    androidId: 3
     location: "-6.87484,107.60588",
     accuracy: 279,
     heading: 180,
@@ -36,6 +60,16 @@ action bisa berisi:
 * `move`: update posisi prajurit
 * `hit`: update + prajurit tertembak
 * `shoot`: update + prajurit menembak 
+
+## `endgame`
+
+Perintah ini dikirimkan oleh server untuk memberitahu setiap prajurit bahwa permainan sudah berakhir. Android jika menerima paket ini akan kembali ke state unregistered.
+
+```javascript
+{
+    type: "endgame"
+}
+```
 
 # Contoh UDP Sender (Android)
 
