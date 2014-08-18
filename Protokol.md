@@ -25,36 +25,17 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
     time: 1407987901,
     id: "kris"
     location: "-6.87484,107.60588",
-    heading: 180
+    accuracy: 279,
+    heading: 180,
+    action: "move"
 }
 ```
 
-## `event/shoot`
+action bisa berisi:
 
-Tipe ini digunakan untuk update seorang prajurit melepaskan tembakan. Isinya seperti contoh di bawah ini:
-
-```javascript
-{
-    type: "event/shoot",
-    time: 1407987958,
-    id: "kris"
-    location: "-6.87484,107.60588",
-}
-```
-
-## `event/hit`
-
-Tipe ini digunakan untuk update seorang prajurit yang terkena tembakan. Isinya seperti contoh di bawah ini:
-
-```javascript
-{
-    type: "event/hit",
-    time: 1407988085,
-    id: "pascal",
-    shooterid: "kris",
-    location: "-6.87484,107.60588"
-}
-```
+* `move`: update posisi prajurit
+* `hit`: update + prajurit tertembak
+* `shoot`: update + prajurit menembak 
 
 # Contoh UDP Sender (Android)
 
