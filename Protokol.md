@@ -1,8 +1,10 @@
-_[Status: Proposal]_
-
 # Gambaran Umum
 
-Android mengirimkan paket-paket UDP ke Command Center dan sebaliknya dengan port 21500, berisi string JSON yang dienkodekan dalam ASCII. Setiap JSON memiliki paling tidak satu parameter yaitu `type`, yang menyatakan ini type pesan apa. Contoh:
+Android mengirimkan paket-paket UDP ke Command Center pada port 21500, berisi string JSON yang dienkodekan dalam ASCII. Setiap JSON memiliki paling tidak satu parameter yaitu `type`, yang menyatakan ini type pesan apa.
+
+Sebaliknya, Command Center mengirimkan paket-paket ke Android pada port 21501.
+
+Contoh:
 
 ```javascript
 {
