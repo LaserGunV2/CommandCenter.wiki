@@ -24,7 +24,8 @@ Event ini digunakan Android untuk mendaftarkan diri ke server sesuai dengan game
 ```javascript
 {
     type: "register",
-    gameid: "245"
+    gameid: "245",
+    nomerInduk: "2003730013"
 }
 ```
 
