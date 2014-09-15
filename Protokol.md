@@ -49,12 +49,13 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
 ```javascript
 {
     type: "event/update",
-    // time: 1407987901, (time belum butuh, kecuali kalau paketnya lama sampainya)
     androidId: 3
     location: "-6.87484,107.60588",
     accuracy: 279,
     heading: 180,
-    action: "move"
+    action: "move",
+    idsenjata: 5 // jika action == hit
+    counter: 123 // jika action == hit
 }
 ```
 
@@ -64,6 +65,19 @@ action bisa berisi:
 * `hit`: update + prajurit tertembak
 * `shoot`: update + prajurit menembak 
 
+### `move`
+
+### `hit`
+
+Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
+
+* `idsenjata`: menunjukkan id senjata
+* `counter`: counter dari id senjata tersebut.
+
+Kalau event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidId` akan diasosiasikan sebagai pemilik dari senjata dengan `idsenjata` ini).
+
+### `shoot`
+
 ## `endgame`
 
 Perintah ini dikirimkan oleh server untuk memberitahu setiap prajurit bahwa permainan sudah berakhir. Android jika menerima paket ini akan kembali ke state unregistered.
@@ -71,6 +85,26 @@ Perintah ini dikirimkan oleh server untuk memberitahu setiap prajurit bahwa perm
 ```javascript
 {
     type: "endgame"
+}
+```
+
+## `ping`
+
+Dikirimkan oleh client untuk mengukur kecepatan jaringan. Jika server menerima paket ini, akan mengembalikan paket `pong`
+
+```javascript
+{
+    type: "ping"
+}
+```
+
+## `pong`
+
+Digunakan untuk membalas paket `ping`
+
+```javascript
+{
+    type: "pong"
 }
 ```
 
