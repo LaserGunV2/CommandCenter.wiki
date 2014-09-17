@@ -49,12 +49,12 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
 ```javascript
 {
     type: "event/update",
-    androidId: 3
+    androidId: 3,
     location: "-6.87484,107.60588",
     accuracy: 279,
     heading: 180,
     action: "move",
-    idsenjata: 5 // jika action == hit
+    idsenjata: 5, // jika action == hit
     counter: 123 // jika action == hit
 }
 ```
