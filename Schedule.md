@@ -1,7 +1,7 @@
 | Minggu | Jadwal Command Center | Jadwal Pelaporan
 | ------ | --------------------- | ----------------
 | 7 Sep  |  CommandCenter bisa ~~start new game~~, ~~nerima registrasi~~, ~~ngirim konfirmasi~~, dan ~~nampilin posisi~~ | Studi banding system yang sudah ada
-| 14 Sep | CommandCenter bisa melakukan 1 cycle game lengkap sampai dengan disconnect | Koordinasi pengembangan sistem
+| 14 Sep | CommandCenter bisa ~~melakukan 1 cycle game lengkap sampai dengan disconnect~~ | Koordinasi pengembangan sistem
 | 21 Sep | CommandCenter bisa memproses event hit dan mengirimkan message kill ke peserta yang terkena peluru, bisa nampilin pose | Pengembangan sistem tracking personal
 | 28 Sep | CommandCenter bisa save message2 sebuah game | Menampilkantracking personal pada peta di komputer
 | 5 Okt  | CommandCenter bisa replay dengan speed standar dan variable | Menampilkan orientasi personal pada peta di komputer
