@@ -67,6 +67,8 @@ action bisa berisi:
 
 ### `move`
 
+Tidak ada keterangan tambahan.
+
 ### `hit`
 
 Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
@@ -74,9 +76,23 @@ Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
 * `idsenjata`: menunjukkan id senjata
 * `counter`: counter dari id senjata tersebut.
 
-Kalau event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidId` akan diasosiasikan sebagai pemilik dari senjata dengan `idsenjata` ini).
+Jika event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidId` akan diasosiasikan sebagai pemilik dari senjata dengan `idsenjata` ini).
+
+Jika event hit dikirimkan pada saat latihan, artinya prajurit ini tertembak. Command Center akan memeriksa counternya, apakah peluru penembak masih tersedia. Jika masih ada peluru, maka Command Center akan mengirimkan pesan `killed` ke prajurit ini.
 
 ### `shoot`
+
+Tidak ada keterangan tambahan.
+
+## `killed`
+
+Dikirimkan untuk menyatakan bahwa prajurit yang bersangkutan terbunuh (akibat tertembak).
+
+```javascript
+{
+    type: "killed"
+}
+```
 
 ## `endgame`
 
