@@ -54,8 +54,8 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
     accuracy: 279,
     heading: 180,
     action: "move",
-    idsenjata: 5, // jika action == hit
-    counter: 123 // jika action == hit
+    idsenjata: 5, /* jika action == hit */
+    counter: 123 /* jika action == hit */
 }
 ```
 
