@@ -54,6 +54,7 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
     accuracy: 279,
     heading: 180,
     action: "move",
+    state: "alive/stand",
     idsenjata: 5, /* jika action == hit */
     counter: 123 /* jika action == hit */
 }
@@ -65,11 +66,13 @@ action bisa berisi:
 * `hit`: update + prajurit tertembak
 * `shoot`: update + prajurit menembak 
 
-### `move`
+state bisa berisi:
+* `alive/stand`: artinya prajurit masih hidup dan sedang berdiri
+* `alive/crawl`: artinya prajurit masih hidup dan sedang tiarap
+* `dead/stand`: artinya prajurit sudah mati dan sedang berdiri
+* `dead/crawl`: artinya prajurit sudah mati dan sedang tiarap
 
-Tidak ada keterangan tambahan.
-
-### `hit`
+### Penjelasan: `hit`
 
 Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
 
@@ -79,10 +82,6 @@ Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
 Jika event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidId` akan diasosiasikan sebagai pemilik dari senjata dengan `idsenjata` ini).
 
 Jika event hit dikirimkan pada saat latihan, artinya prajurit ini tertembak. Command Center akan memeriksa counternya, apakah peluru penembak masih tersedia. Jika masih ada peluru, maka Command Center akan mengirimkan pesan `killed` ke prajurit ini.
-
-### `shoot`
-
-Tidak ada keterangan tambahan.
 
 ## `killed`
 
