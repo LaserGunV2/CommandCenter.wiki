@@ -109,9 +109,13 @@ Dikirimkan oleh client untuk mengukur kecepatan jaringan. Jika server menerima p
 
 ```javascript
 {
-    type: "ping"
+    type: "ping",
+    sentTime: 1412838239,
+    packetId: 13
 }
 ```
+
+sentTime berisi nilai unix time, menyatakan kapan paket ini dikirim. packetId dapat diisi dengan bilangan bebas. Kedua nilai ini akan dikembalikan pada paket `pong`.
 
 ## `pong`
 
@@ -119,27 +123,10 @@ Digunakan untuk membalas paket `ping`
 
 ```javascript
 {
-    type: "pong"
+    type: "pong",
+    sentTime: 1412838239,
+    packetId: 13
 }
 ```
 
-# Contoh UDP Sender (Android)
-
-```java
-InetAddress address = ...
-int port = ...
-DatagramSocket outSocket = ...
-
-StringWriter stringWriter = new StringWriter();
-JsonWriter json = new JsonWriter(stringWriter);
-json.beginObject();
-json.name("type").value("event/shoot");
-json.name("time").value(1407987958);
-json.name("id").value("kris");
-json.endObject();
-byte[] buffer = stringWriter.toString().getBytes();
-DatagramPacket packet = new DatagramPacket(buffer, buffer.length, address, port);
-outSocket.send(packet);
-
-outSocket.close();
-```
+sentTime dan packetId dikembalikan sesuai paket ping yang dikirim.
