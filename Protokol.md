@@ -130,3 +130,25 @@ Digunakan untuk membalas paket `ping`
 ```
 
 sentTime dan packetId dikembalikan sesuai paket ping yang dikirim.
+
+## `pantau/register`
+
+Event ini digunakan pemantau untuk mendaftarkan dirinya. Paket ini dibroadcast, dan jika berhasil akan dibalas dengan paket `pantau/confirm`.
+
+```javascript
+{
+    type: "pantau/register",
+    gameid: "245",
+}
+```
+
+## `pantau/confirm`
+
+Event ini digunakan server untuk membalas request `pantau/confirm`. Paket dikirimkan ke IP address pemantau yang mengirim request pantau register tadi.
+
+```javascript
+{
+    type: "pantau/confirm",
+    status: "ok" // ok berarti berhasil, selain itu gagal dan atribut ini akan berisi pesan kesalahan.
+}
+```
