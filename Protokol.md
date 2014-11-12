@@ -166,3 +166,14 @@ Event ini digunakan server untuk membalas request `pantau/confirm`. Paket dikiri
     ammo: 100
 }
 ```
+
+## `pantau/state`
+
+Event ini digunakan server untuk mengirimkan perubahan state pada pemantau.
+
+```javascript
+{
+    type: "pantau/state",
+    state: "START" // atau "STOP"
+}
+```
