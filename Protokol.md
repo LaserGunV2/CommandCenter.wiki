@@ -162,6 +162,7 @@ Event ini digunakan server untuk membalas request `pantau/confirm`. Paket dikiri
 {
     type: "pantau/confirm",
     status: "ok", // ok berarti berhasil, selain itu gagal dan atribut ini akan berisi pesan kesalahan.
+    gameid: "245",
     ammo: 100
 }
 ```
