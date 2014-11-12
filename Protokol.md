@@ -1,5 +1,17 @@
 # Gambaran Umum
 
+```
+                                             |
+  +--+         21500   +--+          21501 +-+
+  |  |   ---------->   |  |   -----------> | |
+  +--+   <----------   +--+   <----------  +-+
+ /____\  21500        /____\  21500         \ \
+                                             \_\
+
+Pemantau          CommandCenter           Android
+```
+
+
 Android mengirimkan paket-paket UDP ke Command Center pada port 21500, berisi string JSON yang dienkodekan dalam ASCII. Setiap JSON memiliki paling tidak satu parameter yaitu `type`, yang menyatakan ini type pesan apa.
 
 Sebaliknya, Command Center mengirimkan paket-paket ke Android pada port 21501.
