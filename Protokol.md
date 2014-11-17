@@ -86,10 +86,11 @@ state bisa berisi:
 
 ### Penjelasan: `hit`
 
-Jika action adalah hit, maka paket akan berisi dua informasi tambahan:
+Jika action adalah hit, maka paket akan berisi tiga informasi tambahan:
 
 * `idsenjata`: menunjukkan id senjata
 * `counter`: counter dari id senjata tersebut.
+* `idsensor`: id sensor pada harness yang terkena laser.
 
 Jika event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidId` akan diasosiasikan sebagai pemilik dari senjata dengan `idsenjata` ini).
 
