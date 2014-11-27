@@ -61,6 +61,7 @@ Tipe ini digunakan untuk melakukan update posisi prajurit tertentu. Isinya sesua
 ```javascript
 {
     type: "event/update",
+    gameid: "245",
     androidId: 3,
     location: "-6.87484,107.60588",
     accuracy: 279,
