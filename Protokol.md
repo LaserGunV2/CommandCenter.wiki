@@ -97,7 +97,9 @@ Jika event hit ini dikirimkan saat registrasi, artinya assign senjata (`androidI
 
 Jika event hit dikirimkan pada saat latihan, artinya prajurit ini tertembak. Command Center akan memeriksa counternya, apakah peluru penembak masih tersedia. Jika masih ada peluru, maka Command Center akan mengirimkan pesan `killed` ke prajurit ini.
 
-## `killed`
+## ~~`killed`~~
+
+Paket ini _deprecated_, gunakan `setalive` dengan `alive` diset menjadi `false`.
 
 Dikirimkan untuk menyatakan bahwa prajurit yang bersangkutan terbunuh (akibat tertembak).
 
@@ -106,6 +108,20 @@ Dikirimkan untuk menyatakan bahwa prajurit yang bersangkutan terbunuh (akibat te
     type: "killed"
 }
 ```
+
+## `setalive`
+
+Dikirimkan untuk menyatakan bahwa prajurit yang bersangkutan terbunuh (akibat tertembak)
+atau hidup lagi (_revive_).
+
+```javascript
+{
+    type: "setalive",
+    alive: true
+}
+```
+
+`alive` bisa diisi `true` untuk melakukan _revive_, atau `false` untuk membunuh.
 
 ## `endgame`
 
