@@ -1,1 +1,1 @@
-Sudah pindah ke [../../blob/master/docs/Protokol.md](../../blob/master/docs/Protokol.md)
+Sudah pindah ke [../blob/master/docs/Protokol.md](../blob/master/docs/Protokol.md)
